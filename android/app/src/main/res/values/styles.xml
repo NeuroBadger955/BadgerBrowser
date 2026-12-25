@@ -1,0 +1,15 @@
+<resources>
+  <string name="app_name">BadgerBrowser</string>
+  <color name="ink">#100F14</color>
+  <style name="Badger" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@drawable/start</item>
+    <item name="android:colorAccent">#FFAC5A</item>
+    <item name="android:statusBarColor">@color/ink</item>
+    <item name="android:navigationBarColor">@color/ink</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+    <item name="android:windowActionModeOverlay">true</item>
+  </style>
+</resources>

@@ -1,0 +1,13 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+gradlew text eol=lf
+*.dll binary
+*.webp binary
+*.ttf binary
+*.woff2 binary
+*.png binary
+*.ico binary
+*.jar binary
+**/Filters/HaGeZi-Light.txt -text
+

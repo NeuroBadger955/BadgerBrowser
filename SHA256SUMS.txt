@@ -1,0 +1,3 @@
+a486a4cbb0fbdca187db13ba31dae2f60ebc5e0fb70250341deb90d1051f7be9  BadgerBrowser-0.7-Windows-x64.zip
+e522d411b236406292ce9a791c5e841c116f55cf619fc0fc94540324d3dbf209  BadgerBrowser-1.0-Android.apk
+0486d15487b17b0b2128ed6d856f2147ca9892fa023557bd499543191616d3b9  BadgerBrowser-Guide-RU.md

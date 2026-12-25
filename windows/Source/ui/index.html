@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BadgerBrowser</title>
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="skin.css">
+<script defer src="icons.js"></script>
+<script defer src="deck.js"></script>
+<script defer src="organize.js"></script>
+<script defer src="tools.js"></script>
+<script defer src="skin.js"></script>
+<script defer src="browser.js"></script>
+</head>
+<body class="booting">
+<section id="welcome" class="preparing" role="dialog" aria-modal="true" aria-labelledby="salute">
+  <div class="entryCore">
+    <span class="startLine"></span><img src="mark.png" width="88" height="88" fetchpriority="high" alt="BadgerBrowser"><span class="startLine"></span>
+    <div class="entryTitle">BADGER<b>BROWSER</b></div>
+    <div class="entryHello"><h1 id="salute"></h1><span id="entryDay"></span></div>
+  </div>
+  <button class="skip" type="button">Пропустить <kbd>Esc</kbd></button>
+</section>
+<header id="top">
+  <div class="titlebar">
+    <button class="logo" data-go="about" title="О BadgerBrowser"><span class="badge"><img class="maskMark" src="mark.png" width="33" height="33" alt=""><i class="glint"></i></span><b>B<span>B</span></b></button>
+    <div id="tabZone"><div id="tabs" role="tablist" aria-label="Вкладки"></div>
+    <button class="icon" data-go="new" data-i="tabPlus" title="Новая вкладка (Ctrl+T)"></button>
+    <div id="dragbar"></div></div>
+    <button id="modeQuick" data-go="toggleGame" aria-pressed="true" title="Сменить режим оформления"><span data-i="pad"></span><b>GAME</b><i></i></button>
+    <button class="icon" data-go="tablist" data-i="down" title="Все вкладки"></button>
+    <div id="window">
+      <button data-go="min" data-i="winMin" title="Свернуть"></button>
+      <button data-go="max" id="max" data-i="square" title="Развернуть или восстановить"></button>
+      <button data-go="quit" data-i="winX" title="Закрыть окно"></button>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="navGroup">
+    <button class="icon" id="back" data-go="back" data-i="left" title="Назад (Alt+←)"></button>
+    <button class="icon" id="forward" data-go="forward" data-i="right" title="Вперёд (Alt+→)"></button>
+    <button class="icon" id="refresh" data-go="refresh" data-i="refresh" title="Обновить (F5)"></button></div>
+    <button class="icon" data-go="home" data-i="home" title="Открыть стартовую страницу (Alt+Home)"></button>
+    <form id="omni" autocomplete="off">
+      <span id="protocol"></span>
+      <input id="address" placeholder="Поиск или адрес сайта" aria-label="Адресная строка" autocomplete="off" spellcheck="false">
+      <button type="button" class="icon" data-go="pin" id="pin" data-i="pin" title="Добавить на главный экран" hidden></button>
+      <button type="button" class="icon" id="save" data-go="save" data-i="star" title="Добавить в закладки (Ctrl+D)"></button>
+    </form>
+    <button id="shield" class="icon" data-go="shield" title="Блокировщик рекламы" aria-label="Блокировщик рекламы"><span data-i="shield"></span><small hidden></small></button>
+    <button class="icon" data-go="downloads" data-i="download" title="Загрузки (Ctrl+J)"></button>
+    <button class="icon" id="railSwitch" data-go="rail" data-i="rail" title="Боковая панель"></button>
+    <button class="icon" data-go="menu" data-i="menu" title="Меню"></button>
+  </div>
+  <div id="shotBar" hidden><span data-i="camera"></span><span id="shotHint"></span>
+    <button class="primary" data-go="capture">Сделать снимок</button>
+    <button class="icon" data-go="endShot" data-i="x" title="Отмена"></button>
+  </div>
+</header>
+<div id="space">
+  <nav id="rail">
+    <button class="tool" data-go="home" data-i="grid" title="Стартовая страница"></button>
+    <button class="tool" data-go="bookmarks" data-i="bookmark" title="Закладки (Ctrl+Shift+B)"></button>
+    <button class="tool" data-go="history" data-i="history" title="История (Ctrl+H)"></button>
+    <button class="tool" data-go="notes" data-i="notes" title="Заметки"></button>
+    <i></i>
+    <button class="tool" data-go="performance" data-i="gauge" title="Производительность"></button>
+    <button class="tool" data-go="themes" data-i="palette" title="Оформление"></button>
+    <i></i>
+    <button class="tool" id="shelfAdd" data-go="railAdd" data-i="plus" title="Закрепить сайт на боковой панели"></button>
+    <section aria-label="Закреплённые сайты" id="shelf"></section>
+    <button class="tool" data-go="settings" data-i="gear" title="Настройки"></button>
+  </nav>
+  <main id="stage">
+    <section id="home">
+      <div id="wall"></div>
+      <div id="shade"></div>
+      <div id="center">
+        <div id="clockPod">
+        <button id="clock" data-go="clock" title="Настроить часы">
+          <svg id="pulse" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke-width="4" transform="rotate(-90 32 32)" stroke-linecap="round">
+              <circle cx="32" cy="32" r="28" stroke="#fff3"/><circle cx="32" cy="32" r="20" stroke="#fff3"/>
+              <circle id="ringM" cx="32" cy="32" r="28" pathLength="60" stroke="var(--strong)"/>
+              <circle id="ringH" cx="32" cy="32" r="20" pathLength="720" stroke="#fff"/>
+            </g>
+            <path d="M21 30h7l4-7v17l5-9h6" fill="none" stroke="var(--strong)" stroke-linejoin="round" stroke-width="2.7"/>
+          </svg>
+          <svg id="dial" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="47" class="dialBase"/>
+            <circle cx="50" cy="50" r="42" pathLength="120" stroke-dasharray="0.5 1.5" stroke-width="3"/>
+            <circle cx="50" cy="50" r="41" pathLength="120" stroke-dasharray="1 9" stroke-width="7" class="dialMajor"/>
+            <g stroke-linecap="round">
+              <path id="hourHand" d="M50 54V29" stroke-width="5"/>
+              <path id="minHand" d="M50 55V18" stroke-width="3"/>
+              <path id="secHand" d="M50 58V13" stroke-width="1.5"/>
+            </g>
+            <circle cx="50" cy="50" r="4" class="dialDot"/>
+          </svg>
+          <span id="timeEmblem" aria-hidden="true"></span>
+          <span id="digits"><time id="time"></time><span class="ruler" aria-hidden="true"></span></span>
+        </button>
+        <div id="altWidget" hidden>
+          <button type="button" data-go="editTime" title="Настроить виджет">
+            <span id="altName"></span><strong id="altDigits"></strong><span id="altBar"><i></i></span>
+          </button>
+          <button type="button" class="timerAction" data-go="timerRun" id="timerRun" title="Старт"></button>
+          <button type="button" class="timerAction" data-go="timerReset" id="timerReset" data-i="refresh" title="Сбросить"></button>
+        </div>
+        <button class="dayLine" id="calendar" data-go="calendar" title="Настроить дату">
+          <i></i><span id="calIcon" data-i="calendar"></span><span id="dayEmblem" aria-hidden="true"></span><span id="date"></span><i></i>
+          <span class="weekTrack" aria-hidden="true"></span>
+        </button>
+        </div>
+        <form id="search" autocomplete="off">
+          <button type="button" id="engine" data-go="engine" title="Поисковая система" aria-label="Выбрать поисковую систему"></button>
+          <input id="query" placeholder="Найти в Яндексе или ввести адрес" aria-label="Поиск на стартовой странице" autocomplete="off" spellcheck="false">
+          <button type="submit" class="go" data-i="right" title="Перейти"></button>
+          <div id="engines" class="popup" hidden></div>
+        </form>
+      </div>
+      <section id="deck" aria-label="Быстрый доступ">
+        <div id="deckTools"></div>
+        <div id="links"></div>
+      </section>
+      <footer>
+        <button id="customize" data-go="themes"><span data-i="sliders"></span>Настроить</button>
+      </footer>
+    </section>
+    <div id="wait" hidden><span data-i="globe"></span><span id="waitingText">Открываем страницу…</span></div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <aside id="panel" aria-labelledby="heading" hidden>
+    <div class="panelHead"><span id="panelIcon"></span><h2 id="heading"></h2><button class="icon" data-go="closePanel" data-i="x" title="Закрыть (Esc)"></button></div>
+    <div id="widgetPreview" aria-label="Вид на главной" hidden></div>
+    <div id="panelBody"></div>
+  </aside>
+</div>
+
+<div id="tabHint" role="tooltip" hidden></div>
+<div id="tabMenu" role="menu" aria-label="Действия с вкладкой" hidden></div>
+<dialog id="dialog"></dialog>
+<input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="marksFile" accept=".htm,.html" hidden>
+</body>
+</html>

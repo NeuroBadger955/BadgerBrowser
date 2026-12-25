@@ -1,0 +1,32 @@
+# Build products
+**/bin/
+**/obj/
+**/build/
+**/build-apk/
+**/.gradle/
+**/.idea/
+**/node_modules/
+**/qa-output/
+**/tests/out/
+**/local.properties
+*.apk
+*.aab
+*.exe
+*.iml
+*.log
+BadgerStart-*.html
+*.user
+.DS_Store
+# Private files
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.pass
+*.key
+**/Profile/
+**/User Data/
+

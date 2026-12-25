@@ -1,0 +1,168 @@
+{
+  "chromium": "138.0.7204.0",
+  "viewport": "1366x768",
+  "prefs": {
+    "version": 6,
+    "welcome": false,
+    "motion": true,
+    "eco": false,
+    "game": true,
+    "rim": "flow",
+    "rimExtra": true,
+    "halos": 100
+  },
+  "inputs": [
+    "../.v06/ui",
+    "ui"
+  ],
+  "runs": [
+    [
+      {
+        "paths": 77,
+        "flow": {
+          "elapsedMs": 2005,
+          "taskMs": 508.49,
+          "recalc": 120,
+          "layout": 0,
+          "paint": 960
+        },
+        "slow": {
+          "throttle": 4,
+          "hz": 37.2,
+          "p95ms": 50,
+          "maxMs": 50.1,
+          "over50": 1
+        },
+        "greeting": {
+          "elapsedMs": 1607,
+          "taskMs": 251.07,
+          "recalc": 71,
+          "layout": 59,
+          "paint": 91
+        }
+      },
+      {
+        "paths": 77,
+        "flow": {
+          "elapsedMs": 2004,
+          "taskMs": 518.24,
+          "recalc": 115,
+          "layout": 0,
+          "paint": 920
+        },
+        "slow": {
+          "throttle": 4,
+          "hz": 45.1,
+          "p95ms": 33.4,
+          "maxMs": 50.1,
+          "over50": 1
+        },
+        "greeting": {
+          "elapsedMs": 1605,
+          "taskMs": 218.24,
+          "recalc": 68,
+          "layout": 53,
+          "paint": 91
+        }
+      },
+      {
+        "paths": 77,
+        "flow": {
+          "elapsedMs": 2006,
+          "taskMs": 429.87,
+          "recalc": 119,
+          "layout": 0,
+          "paint": 952
+        },
+        "slow": {
+          "throttle": 4,
+          "hz": 46.6,
+          "p95ms": 33.4,
+          "maxMs": 50,
+          "over50": 0
+        },
+        "greeting": {
+          "elapsedMs": 1604,
+          "taskMs": 127.63,
+          "recalc": 87,
+          "layout": 70,
+          "paint": 108
+        }
+      }
+    ],
+    [
+      {
+        "paths": 7,
+        "flow": {
+          "elapsedMs": 2007,
+          "taskMs": 3.92,
+          "recalc": 0,
+          "layout": 0,
+          "paint": 0
+        },
+        "slow": {
+          "throttle": 4,
+          "hz": 58.5,
+          "p95ms": 16.8,
+          "maxMs": 66.7,
+          "over50": 1
+        },
+        "greeting": {
+          "elapsedMs": 1608,
+          "taskMs": 21.51,
+          "recalc": 1,
+          "layout": 0,
+          "paint": 0
+        }
+      },
+      {
+        "paths": 7,
+        "flow": {
+          "elapsedMs": 2009,
+          "taskMs": 6.44,
+          "recalc": 0,
+          "layout": 0,
+          "paint": 0
+        },
+        "slow": {
+          "throttle": 4,
+          "hz": 58.5,
+          "p95ms": 16.7,
+          "maxMs": 49.9,
+          "over50": 0
+        },
+        "greeting": {
+          "elapsedMs": 1603,
+          "taskMs": 3.35,
+          "recalc": 1,
+          "layout": 0,
+          "paint": 5
+        }
+      },
+      {
+        "paths": 7,
+        "flow": {
+          "elapsedMs": 2009,
+          "taskMs": 13.64,
+          "recalc": 0,
+          "layout": 0,
+          "paint": 0
+        },
+        "slow": {
+          "throttle": 4,
+          "hz": 59,
+          "p95ms": 16.7,
+          "maxMs": 50,
+          "over50": 0
+        },
+        "greeting": {
+          "elapsedMs": 1604,
+          "taskMs": 5.17,
+          "recalc": 2,
+          "layout": 0,
+          "paint": 5
+        }
+      }
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+Resource policy, safeguards, document and worker tests OK (mock host)
+Load ms 14.34, base rules 85, list 103325, list memory 3156963 bytes
+Domain and subdomain sweep OK, functional checks OK
+204800 decisions in 102.04 ms
+204800 decisions in 96.77 ms
+204800 decisions in 101.56 ms
+204800 decisions in 97.11 ms
+204800 decisions in 94.27 ms
+204800 decisions in 99.53 ms
+204800 decisions in 99.23 ms

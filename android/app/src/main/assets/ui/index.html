@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BadgerBrowser</title>
+<link rel="stylesheet" href="mobile.css">
+<script defer src="icons.js"></script>
+<script defer src="browser.js"></script>
+<script defer src="library.js"></script>
+<script defer src="panels.js"></script>
+</head>
+<body class="game">
+<div id="splash"><img src="mark.png" alt="" width="82" height="82"><b>BADGER<span>BROWSER</span></b><small id="hello"></small></div>
+<main id="home">
+  <div id="art"></div>
+  <div id="content">
+    <header id="head">
+      <button id="logo" data-act="about" aria-label="О браузере"><img src="mark.png" alt="" width="35" height="35"><b>B<i>B</i></b></button>
+      <button id="game" data-act="game" aria-label="Режим Game"></button>
+      <button class="tool" data-act="shield" id="shield" aria-label="Блокировка рекламы"></button>
+      <button class="tool" data-act="look" aria-label="Оформление" data-icon="sliders"></button>
+    </header>
+    <div id="hero">
+      <div id="clockPod">
+        <button id="clock" data-act="clocks" aria-label="Настроить часы"></button>
+        <div id="timer" hidden><button data-act="run" id="run"></button><button data-act="reset" data-icon="refresh" aria-label="Сбросить"></button></div>
+        <button id="date" data-act="clocks"></button>
+      </div>
+    </div>
+    <form id="homeSearch" class="outlined">
+      <button type="button" class="engine" data-act="engines" aria-label="Сменить поисковик"></button>
+      <input id="query" type="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Поиск или адрес" placeholder="Поиск или адрес сайта">
+      <button type="submit" class="go" aria-label="Перейти" data-icon="right"></button>
+    </form>
+    <section id="deck"></section>
+  </div>
+</main>
+<section id="website" hidden><div id="problem" hidden></div></section>
+<div id="dock">
+  <div id="address" hidden></div>
+  <nav id="controls"></nav>
+</div>
+<section id="sheet" hidden>
+  <div id="card">
+    <div class="grab"></div>
+    <header id="bar"></header>
+    <div id="body"></div>
+  </div>
+</section>
+<div id="note" role="status" hidden></div>
+<input type="file" id="photo" accept="image/png,image/webp,image/jpeg" hidden>
+</body>
+</html>
